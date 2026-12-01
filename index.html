@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Mesfin G/medhin G/tsadik">
+    <title>Adebabay Café and Restaurant | Welkite, Ethiopia</title>
+    <meta name="description" content="Welcome to Adebabay Café and Restaurant in Welkite. Experience authentic Ethiopian specialty coffee, freshly prepared local & international cuisine, and warm hospitality.">
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration for Brand Palette & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: {
+                            950: '#140B07',
+                            900: '#1E110B',
+                            800: '#2C1A12',
+                            700: '#3E271C',
+                            600: '#573829',
+                        },
+                        cream: {
+                            50: '#FDFBF8',
+                            100: '#FAF6F0',
+                            200: '#F3ECE1',
+                            300: '#E6DAC8',
+                        },
+                        gold: {
+                            400: '#E2C06D',
+                            500: '#D4AF37',
+                            600: '#C59B48',
+                            700: '#A67F34',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 40px -15px rgba(30, 17, 11, 0.12)',
+                        'gold-glow': '0 10px 25px -5px rgba(197, 155, 72, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Subtle Animations, Scrollbar & Transitions -->
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #573829;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C59B48;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Menu Card Fade Transition */
+        .menu-item-card {
+            animation: fadeScaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeScaleIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Hero Background Subtle Zoom */
+        .hero-bg-zoom {
+            animation: slowZoom 22s ease-in-out infinite alternate;
+        }
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.07); }
+        }
+
+        /* Hide horizontal scrollbar on mobile category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-espresso-900 font-sans antialiased selection:bg-gold-600 selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. STICKY NAVIGATION BAR & MOBILE DRAWER
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-espresso-900/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo (Custom SVG + Typography) -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 p-[2px] shadow-gold-glow transition-transform duration-300 group-hover:scale-105">
+                        <div class="w-full h-full bg-espresso-900 rounded-full flex items-center justify-center">
+                            <!-- Custom SVG Coffee Cup & Jebena/Leaf Emblem -->
+                            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 4C16 4 13.5 7.5 16 10.5C18.5 7.5 16 4 16 4Z" fill="currentColor"/>
+                                <path d="M11 6.5C11 6.5 9.2 9 11 11C12.8 9 11 6.5 11 6.5Z" fill="currentColor" opacity="0.75"/>
+                                <path d="M21 6.5C21 6.5 19.2 9 21 11C22.8 9 21 6.5 21 6.5Z" fill="currentColor" opacity="0.75"/>
+                                <path d="M6 14H22V19C22 23.4183 18.4183 27 14 27C9.58172 27 6 23.4183 6 19V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 15.5H24.5C26.1569 15.5 27.5 16.8431 27.5 18.5C27.5 20.1569 26.1569 21.5 24.5 21.5H21.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M4 28.5H24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white leading-none">
+                            Adebabay
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-medium mt-1">
+                            Café &amp; Restaurant
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">About Us</a>
+                    <a href="#menu" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">Our Menu</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">Gallery</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">Services</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-cream-100 hover:text-gold-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <a href="#reserve" class="px-5 py-2.5 rounded-full bg-gold-600 hover:bg-gold-500 text-espresso-950 font-semibold text-sm transition-all duration-300 shadow-gold-glow hover:-translate-y-0.5">
+                        Book a Table
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-cream-100 hover:text-gold-400 hover:bg-white/10 transition-colors focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-espresso-900 border-b border-gold-600/25 px-6 pt-4 pb-8 space-y-4 shadow-2xl">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400 border-b border-white/5">Home</a>
+                <a href="#about" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400 border-b border-white/5">About Us</a>
+                <a href="#menu" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400 border-b border-white/5">Our Menu</a>
+                <a href="#gallery" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400 border-b border-white/5">Gallery</a>
+                <a href="#services" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400 border-b border-white/5">Services</a>
+                <a href="#contact" class="mobile-nav-link py-2.5 text-base font-medium text-cream-100 hover:text-gold-400">Contact Us</a>
+            </div>
+            <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                <a href="#reserve" class="mobile-nav-link w-full text-center py-3 rounded-xl bg-gold-600 text-espresso-950 font-semibold text-sm shadow-md">
+                    Reserve a Table
+                </a>
+                <a href="https://wa.me/251911234567" target="_blank" rel="noopener" class="w-full text-center py-3 rounded-xl bg-espresso-800 border border-gold-600/40 text-cream-100 font-medium text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-base"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION (FULL-BLEED WITH RICH ESPRESSO OVERLAY)
+    ====================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Subtle Zoom -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1920&q=85" 
+                 alt="Artisanal Ethiopian coffee and gourmet dining at Adebabay Café and Restaurant" 
+                 class="w-full h-full object-cover object-center hero-bg-zoom"
+                 onerror="this.src='https://placehold.co/1920x1080/2C1A12/FAF6F0?text=Adebabay+Cafe+%26+Restaurant'">
+            <!-- Multi-layer Luxury Espresso Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-espresso-950/95 via-espresso-900/80 to-espresso-900/55"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-transparent to-espresso-950/40"></div>
+        </div>
+
+        <!-- Hero Foreground Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+            <div class="max-w-3xl">
+                <!-- Location Pill Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-medium tracking-wide mb-6">
+                    <i class="fa-solid fa-location-dot text-gold-400"></i>
+                    <span>Heart of Welkite, Ethiopia • Open Daily 6:30 AM – 10:30 PM</span>
+                </div>
+
+                <!-- Required Welcome Message & Headline -->
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.12] tracking-tight mb-6">
+                    Welcome to <span class="text-gold-400 italic font-semibold">Adebabay</span> Café and Restaurant.
+                </h1>
+
+                <!-- Short Description of the Restaurant -->
+                <p class="text-base sm:text-lg md:text-xl text-cream-200/90 font-light leading-relaxed mb-10 max-w-2xl">
+                    Where the timeless aroma of freshly roasted Ethiopian single-origin coffee meets refined culinary artistry. Join us in Welkite for memorable mornings, soulful traditional favorites, and warm family dining.
+                </p>
+
+                <!-- Required CTA Buttons: Explore Our Menu & Contact Us -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#menu" class="px-8 py-4 rounded-full bg-gold-600 hover:bg-gold-500 text-espresso-950 font-semibold text-base text-center transition-all duration-300 shadow-gold-glow hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                        <span>Explore Our Menu</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-cream-100/30 text-white font-medium text-base text-center transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                        <span>Contact Us</span>
+                        <i class="fa-solid fa-phone text-sm text-gold-400"></i>
+                    </a>
+                </div>
+
+                <!-- Trust Highlights Bar -->
+                <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">100%</p>
+                        <p class="text-xs sm:text-sm text-cream-200/80 mt-0.5">Organic Ethiopian Arabica</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">40+</p>
+                        <p class="text-xs sm:text-sm text-cream-200/80 mt-0.5">Signature Dishes &amp; Drinks</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">4.9★</p>
+                        <p class="text-xs sm:text-sm text-cream-200/80 mt-0.5">Loved by Welkite Guests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#about" aria-label="Scroll to About Section" class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-cream-200/70 hover:text-gold-400 transition-colors">
+            <span class="text-[11px] uppercase tracking-[0.2em]">Discover</span>
+            <div class="w-5 h-8 rounded-full border border-current flex justify-center p-1">
+                <div class="w-1 h-2 bg-gold-400 rounded-full animate-bounce"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- =====================================================================
+         3. ABOUT US SECTION (OUR STORY, MISSION, WHY CHOOSE US & HOURS)
+    ====================================================================== -->
+    <section id="about" class="py-20 lg:py-28 bg-cream-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Visual Collage -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative">
+                        <!-- Main Interior Image -->
+                        <div class="rounded-3xl overflow-hidden shadow-luxury border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="Warm and inviting interior of Adebabay Café and Restaurant" 
+                                 class="w-full h-[380px] sm:h-[460px] object-cover"
+                                 onerror="this.src='https://placehold.co/800x600/2C1A12/FAF6F0?text=Adebabay+Interior'">
+                        </div>
+
+                        <!-- Secondary Floating Image Card -->
+                        <div class="hidden sm:block absolute -bottom-8 -right-6 w-52 h-52 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" 
+                                 alt="Freshly poured specialty latte art" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/400x400/C59B48/1E110B?text=Specialty+Coffee'">
+                        </div>
+
+                        <!-- Opening Hours Floating Badge -->
+                        <div class="mt-6 sm:mt-0 sm:absolute sm:top-6 sm:-left-6 bg-espresso-800 text-white p-5 rounded-2xl shadow-xl border border-gold-500/30 max-w-xs">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-full bg-gold-600/20 flex items-center justify-center text-gold-400">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <h4 class="font-serif text-base font-semibold text-gold-400">Opening Hours</h4>
+                            </div>
+                            <p class="text-xs text-cream-200 leading-relaxed">
+                                <span class="font-semibold text-white">Mon – Sun:</span> 6:30 AM – 10:30 PM<br>
+                                <span class="text-gold-400/90">Fresh Breakfast served from 6:30 AM</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Story, Mission & Why Choose Us -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-gold-700 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                        Our Story &amp; Heritage
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 leading-tight mb-6">
+                        A Gathering Place for Great Coffee &amp; Heartfelt Hospitality
+                    </h2>
+                    <p class="text-espresso-700 text-base sm:text-lg leading-relaxed mb-5">
+                        Nestled in the vibrant heart of <strong class="text-espresso-900 font-semibold">Welkite</strong>, Adebabay Café and Restaurant was founded with a simple yet meaningful vision: to create an inviting sanctuary where friends, families, and travelers can gather over exceptional Ethiopian coffee and wholesome, freshly prepared meals.
+                    </p>
+                    <p class="text-espresso-700 text-base leading-relaxed mb-8">
+                        <strong class="text-espresso-900 font-semibold">Our Mission:</strong> We honor Ethiopia’s rich culinary roots while embracing modern café comfort—sourcing farm-fresh local produce, roasting highland coffee beans to perfection, and serving every guest with genuine warmth.
+                    </p>
+
+                    <!-- Why Customers Choose Us Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-white p-4 rounded-2xl border border-cream-300/70 shadow-sm flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-espresso-900 text-base">Artisanal Coffee</h4>
+                                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Traditional Jebena Buna &amp; barista espresso crafted from selected beans.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-cream-300/70 shadow-sm flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-espresso-900 text-base">Farm-Fresh Ingredients</h4>
+                                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Daily sourced vegetables, prime meats, and orchard-fresh fruits.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-cream-300/70 shadow-sm flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-couch"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-espresso-900 text-base">Serene Ambiance</h4>
+                                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Thoughtfully designed seating ideal for families, meetings, and relaxation.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-cream-300/70 shadow-sm flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-espresso-900 text-base">Attentive Service</h4>
+                                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Friendly, prompt, and welcoming hospitality from our dedicated team.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#reserve" class="inline-flex items-center gap-2.5 text-espresso-900 font-semibold border-b-2 border-gold-600 pb-1 hover:text-gold-700 transition-colors">
+                        <span>Reserve Your Table Experience</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE OUR MENU SECTION (ALL 6 REQUESTED CATEGORIES)
+    ====================================================================== -->
+    <section id="menu" class="py-20 lg:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-gold-700 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                    Curated Culinary Selection
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 mb-4">
+                    Explore Our Menu
+                </h2>
+                <p class="text-espresso-600 text-base sm:text-lg">
+                    From early morning traditional Ethiopian breakfasts and specialty roasted coffee to hearty lunch platters, fresh juices, and decadent house-baked desserts.
+                </p>
+            </div>
+
+            <!-- Category Filter Buttons (Responsive Horizontal Scroll on Mobile, Wrapped on Desktop) -->
+            <div class="flex items-center justify-start md:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-10 reveal" id="menu-filters">
+                <button data-category="all" class="filter-btn active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-espresso-800 text-white shadow-md">
+                    All Items
+                </button>
+                <button data-category="Coffee and Tea" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Coffee and Tea
+                </button>
+                <button data-category="Breakfast" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Breakfast
+                </button>
+                <button data-category="Lunch and Dinner" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Lunch and Dinner
+                </button>
+                <button data-category="Fresh Juice" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Fresh Juice
+                </button>
+                <button data-category="Cakes and Desserts" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Cakes and Desserts
+                </button>
+                <button data-category="Special Meals" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-cream-100 text-espresso-800 hover:bg-cream-200 border border-cream-300">
+                    Special Meals
+                </button>
+            </div>
+
+            <!-- Menu Cards Grid (Populated Dynamically via JavaScript for Clean Maintenance & Easy Price Editing) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Menu items injected by JS -->
+            </div>
+
+            <!-- Bottom Note -->
+            <div class="mt-12 text-center">
+                <p class="text-xs sm:text-sm text-espresso-600 italic">
+                    * Sample prices listed in Ethiopian Birr (ETB). Fasting (Tsom) and vegetarian options are freshly prepared daily upon request.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SERVICES SECTION (DINE-IN, TAKEAWAY, FAMILY DINING, COFFEE & SNACKS)
+    ====================================================================== -->
+    <section id="services" class="py-20 lg:py-28 bg-espresso-900 text-cream-100 relative overflow-hidden">
+        <!-- Decorative Subtle Gold Accent -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                    Tailored Hospitality
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                    Our Signature Services
+                </h2>
+                <p class="text-cream-200/80 text-base sm:text-lg">
+                    Whether you are stopping by for an energizing morning macchiato or hosting a joyful family dinner in Welkite, we serve with distinction.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                
+                <!-- Service 1: Dine-in Service -->
+                <div class="bg-espresso-800/80 backdrop-blur-sm border border-gold-500/20 rounded-3xl p-7 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1.5 reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Dine-in Service</h3>
+                    <p class="text-cream-200/75 text-sm leading-relaxed">
+                        Relax in our warm, tastefully furnished dining lounge with attentive table service, ambient lighting, and freshly plated meals.
+                    </p>
+                </div>
+
+                <!-- Service 2: Takeaway -->
+                <div class="bg-espresso-800/80 backdrop-blur-sm border border-gold-500/20 rounded-3xl p-7 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1.5 reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Express Takeaway</h3>
+                    <p class="text-cream-200/75 text-sm leading-relaxed">
+                        On the go? Order your favorite dishes, fresh juices, and hot specialty coffees packed securely to preserve aroma and freshness.
+                    </p>
+                </div>
+
+                <!-- Service 3: Family Dining -->
+                <div class="bg-espresso-800/80 backdrop-blur-sm border border-gold-500/20 rounded-3xl p-7 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1.5 reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Family Dining</h3>
+                    <p class="text-cream-200/75 text-sm leading-relaxed">
+                        Spacious group seating and generous sharing platters designed for weekend family gatherings, birthdays, and special celebrations.
+                    </p>
+                </div>
+
+                <!-- Service 4: Coffee and Snacks -->
+                <div class="bg-espresso-800/80 backdrop-blur-sm border border-gold-500/20 rounded-3xl p-7 hover:border-gold-500/60 transition-all duration-300 hover:-translate-y-1.5 reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Coffee &amp; Snacks</h3>
+                    <p class="text-cream-200/75 text-sm leading-relaxed">
+                        Unwind any time of day with freshly roasted Ethiopian coffee, spiced teas, crispy sambusas, and artisan pastries.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CURATED PHOTO GALLERY WITH LIGHTBOX MODAL
+    ====================================================================== -->
+    <section id="gallery" class="py-20 lg:py-28 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div>
+                    <span class="text-gold-700 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                        Visual Moments
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900">
+                        Inside Adebabay
+                    </h2>
+                </div>
+                <p class="text-espresso-600 text-sm sm:text-base max-w-md mt-4 md:mt-0">
+                    A glimpse into our cozy Welkite dining space, handcrafted coffee pours, and vibrant culinary creations. Click any photo to enlarge.
+                </p>
+            </div>
+
+            <!-- Responsive Bento / Masonry-Style Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                
+                <!-- Gallery Item 1 (Large Feature) -->
+                <div class="gallery-card group relative rounded-3xl overflow-hidden shadow-luxury cursor-pointer sm:col-span-2 lg:col-span-2 h-72 sm:h-96"
+                     data-src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1200&q=85"
+                     data-caption="Warm Evening Ambiance & Cozy Lounge Seating at Adebabay">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Adebabay Café Interior Lounge" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/900x600/2C1A12/FAF6F0?text=Restaurant+Interior'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Interior</span>
+                            <p class="font-serif text-lg font-medium">Warm Evening Ambiance &amp; Lounge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-card group relative rounded-3xl overflow-hidden shadow-luxury cursor-pointer h-72 sm:h-96"
+                     data-src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=85"
+                     data-caption="Signature Ethiopian Macchiato & Velvety Latte Art">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" 
+                         alt="Specialty Coffee Pour" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x600/2C1A12/FAF6F0?text=Ethiopian+Coffee'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Coffee Craft</span>
+                            <p class="font-serif text-lg font-medium">Signature Ethiopian Macchiato</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-card group relative rounded-3xl overflow-hidden shadow-luxury cursor-pointer h-72 sm:h-80"
+                     data-src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85"
+                     data-caption="Chargrilled Prime Tibs & Chef's Special Platter">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" 
+                         alt="Grilled Meat Platter" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x500/2C1A12/FAF6F0?text=Signature+Platter'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Cuisine</span>
+                            <p class="font-serif text-lg font-medium">Chef's Special Grilled Platter</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-card group relative rounded-3xl overflow-hidden shadow-luxury cursor-pointer h-72 sm:h-80"
+                     data-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85"
+                     data-caption="House-Baked Strawberry Cream Cake & Afternoon Pastries">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" 
+                         alt="Artisan Cake Slice" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x500/2C1A12/FAF6F0?text=Desserts'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Patisserie</span>
+                            <p class="font-serif text-lg font-medium">Freshly Baked Cakes &amp; Tarts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-card group relative rounded-3xl overflow-hidden shadow-luxury cursor-pointer h-72 sm:h-80"
+                     data-src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=1000&q=85"
+                     data-caption="Layered Tropical Spris — Fresh Mango, Avocado & Papaya Juice">
+                    <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=700&q=80" 
+                         alt="Fresh Layered Fruit Juice" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x500/2C1A12/FAF6F0?text=Fresh+Juices'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Refreshments</span>
+                            <p class="font-serif text-lg font-medium">Layered Tropical Fresh Juices</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. TESTIMONIALS & ONLINE TABLE RESERVATION SECTION
+    ====================================================================== -->
+    <section id="reserve" class="py-20 lg:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+                
+                <!-- Left Column: Customer Testimonials -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-gold-700 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                        Guest Experiences
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mb-6">
+                        What Our Guests Say
+                    </h2>
+                    <p class="text-espresso-600 text-base mb-8">
+                        We take pride in every cup poured and every plate served. Hear from our wonderful community in Welkite.
+                    </p>
+
+                    <div class="space-y-5">
+                        <!-- Testimonial 1 -->
+                        <div class="bg-cream-100 p-6 rounded-2xl border border-cream-300/80 relative">
+                            <div class="flex items-center gap-1 text-gold-600 text-xs mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-espresso-800 text-sm italic leading-relaxed mb-4">
+                                "Best macchiato and traditional breakfast in Welkite! The atmosphere is so clean, warm, and welcoming—my favorite spot to meet colleagues and friends."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-espresso-800 text-gold-400 font-serif font-bold flex items-center justify-center text-sm">
+                                    BM
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-espresso-900 text-sm">Bereket Mulugeta</h4>
+                                    <span class="text-xs text-espresso-600">Local Business Owner, Welkite</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="bg-cream-100 p-6 rounded-2xl border border-cream-300/80 relative">
+                            <div class="flex items-center gap-1 text-gold-600 text-xs mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-espresso-800 text-sm italic leading-relaxed mb-4">
+                                "We celebrated our family dinner at Adebabay last weekend. The Special Tibs, fresh avocado juice, and chocolate cake were phenomenal. Truly five-star hospitality."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold-600 text-espresso-950 font-serif font-bold flex items-center justify-center text-sm">
+                                    ST
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-espresso-900 text-sm">Selamawit Tadesse</h4>
+                                    <span class="text-xs text-espresso-600">Verified Guest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Online Table Reservation Form -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-espresso-900 rounded-3xl p-7 sm:p-10 lg:p-12 shadow-2xl border border-gold-500/25 text-white">
+                        <div class="mb-8">
+                            <span class="text-gold-400 font-semibold text-xs uppercase tracking-[0.2em] block mb-2">
+                                Book Ahead
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                                Reserve a Table Online
+                            </h3>
+                            <p class="text-cream-200/75 text-sm mt-2">
+                                Planning a family meal, coffee date, or business lunch? Secure your preferred table in seconds.
+                            </p>
+                        </div>
+
+                        <!-- Reservation Form -->
+                        <form id="reservation-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Full Name -->
+                                <div>
+                                    <label for="res-name" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Full Name *</label>
+                                    <input type="text" id="res-name" required placeholder="e.g. Dawit Kebede"
+                                           class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white placeholder-cream-200/40 text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                </div>
+
+                                <!-- Phone Number -->
+                                <div>
+                                    <label for="res-phone" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Phone Number *</label>
+                                    <input type="tel" id="res-phone" required placeholder="e.g. +251 911 00 00 00"
+                                           class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white placeholder-cream-200/40 text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <!-- Date -->
+                                <div>
+                                    <label for="res-date" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Date *</label>
+                                    <input type="date" id="res-date" required
+                                           class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                </div>
+
+                                <!-- Time -->
+                                <div>
+                                    <label for="res-time" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Time *</label>
+                                    <input type="time" id="res-time" required value="13:00"
+                                           class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                </div>
+
+                                <!-- Guests -->
+                                <div>
+                                    <label for="res-guests" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Guests *</label>
+                                    <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                        <option value="1 Person">1 Person</option>
+                                        <option value="2 People" selected>2 People</option>
+                                        <option value="3-4 People">3–4 People</option>
+                                        <option value="5-6 People">5–6 People (Family)</option>
+                                        <option value="7+ Group">7+ Large Group</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Special Requests -->
+                            <div>
+                                <label for="res-notes" class="block text-xs font-medium text-cream-200 uppercase tracking-wider mb-2">Special Request (Optional)</label>
+                                <textarea id="res-notes" rows="3" placeholder="Birthday celebration, quiet corner table, high chair, or dietary notes..."
+                                          class="w-full px-4 py-3 rounded-xl bg-espresso-800 border border-white/15 text-white placeholder-cream-200/40 text-sm focus:outline-none focus:border-gold-500 transition-colors"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gold-600 hover:bg-gold-500 text-espresso-950 font-bold text-base transition-all duration-300 shadow-gold-glow hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Confirm Table Reservation</span>
+                            </button>
+                        </form>
+
+                        <!-- Live Confirmation Message Box (Hidden until submitted) -->
+                        <div id="reservation-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-100">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif font-bold text-white text-lg">Reservation Received!</h4>
+                                    <p id="confirmation-details" class="text-sm text-emerald-200/90 mt-1 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONTACT US & GOOGLE MAPS LOCATION (WELKITE)
+    ====================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-cream-100 border-t border-cream-300/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-gold-700 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] block mb-3">
+                    Visit or Reach Out
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 mb-4">
+                    Contact &amp; Location
+                </h2>
+                <p class="text-espresso-600 text-base sm:text-lg">
+                    We are conveniently located in Welkite. Drop in for a fresh cup of coffee, call for takeaway orders, or message us directly on WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Contact Details Card -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-8 sm:p-10 shadow-luxury border border-cream-300/70 flex flex-col justify-between">
+                    <div class="space-y-7">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-espresso-900 mb-2">Get in Touch</h3>
+                            <p class="text-sm text-espresso-600">Our hospitality desk is ready to assist with inquiries, catering, and reservations.</p>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-espresso-900 text-sm uppercase tracking-wider">Restaurant Location</h4>
+                                <p class="text-espresso-700 text-base mt-1">Main Avenue, Welkite, Ethiopia</p>
+                                <span class="text-xs text-espresso-500">Central Gurage Zone, Welkite Town</span>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-espresso-900 text-sm uppercase tracking-wider">Phone Number</h4>
+                                <a href="tel:+251911234567" class="text-espresso-800 hover:text-gold-700 font-medium text-base mt-1 block transition-colors">
+                                    +251 911 234 567
+                                </a>
+                                <a href="tel:+251113301234" class="text-espresso-600 hover:text-gold-700 text-sm block transition-colors">
+                                    +251 113 301 234
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cream-200 text-gold-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-espresso-900 text-sm uppercase tracking-wider">Email Address</h4>
+                                <a href="mailto:hello@adebabaycafe.com" class="text-espresso-800 hover:text-gold-700 font-medium text-base mt-1 block transition-colors">
+                                    hello@adebabaycafe.com
+                                </a>
+                                <span class="text-xs text-espresso-500">We reply within a few hours</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Direct CTA & Social Links -->
+                    <div class="mt-9 pt-7 border-t border-cream-200 space-y-5">
+                        <a href="https://wa.me/251911234567?text=Hello%20Adebabay%20Caf%C3%A9%20and%20Restaurant%2C%20I%20would%20like%20to%20inquire%20about..." 
+                           target="_blank" rel="noopener"
+                           class="w-full py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-300 flex items-center justify-center gap-3 hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Chat With Us on WhatsApp</span>
+                        </a>
+
+                        <!-- Social Media Links -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-espresso-600">Follow Us:</span>
+                            <div class="flex items-center gap-3">
+                                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-cream-200 hover:bg-espresso-800 text-espresso-800 hover:text-gold-400 flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream-200 hover:bg-espresso-800 text-espresso-800 hover:text-gold-400 flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                                <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="w-10 h-10 rounded-full bg-cream-200 hover:bg-espresso-800 text-espresso-800 hover:text-gold-400 flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </a>
+                                <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram" class="w-10 h-10 rounded-full bg-cream-200 hover:bg-espresso-800 text-espresso-800 hover:text-gold-400 flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-telegram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Google Maps Embed Centered on Welkite, Ethiopia -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-luxury border-4 border-white min-h-[380px] lg:min-h-full relative bg-cream-200">
+                    <iframe 
+                        title="Adebabay Café and Restaurant Location in Welkite, Ethiopia"
+                        src="https://maps.google.com/maps?q=Welkite,%20Ethiopia&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[380px] border-0"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <!-- Floating Location Tag on Map -->
+                    <div class="absolute bottom-4 left-4 bg-espresso-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-gold-500/30 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gold-600 text-espresso-950 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-mug-hot text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-sm text-white">Adebabay Café &amp; Restaurant</p>
+                            <p class="text-xs text-gold-400">Welkite, Ethiopia</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. LUXURY MULTI-COLUMN FOOTER
+    ====================================================================== -->
+    <footer class="bg-espresso-950 text-cream-200/80 pt-16 pb-10 border-t border-gold-600/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Column -->
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-600 flex items-center justify-center text-espresso-950 font-serif font-bold text-lg">
+                            A
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white block leading-none">Adebabay</span>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-400 block mt-1">Café &amp; Restaurant</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-cream-200/70 leading-relaxed">
+                        Celebrating Ethiopian coffee heritage, fresh local flavors, and warm hospitality in the heart of Welkite.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-white font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">About Us</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Our Menu</a></li>
+                        <li><a href="#gallery" class="hover:text-gold-400 transition-colors">Photo Gallery</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">Services</a></li>
+                        <li><a href="#reserve" class="hover:text-gold-400 transition-colors">Reserve a Table</a></li>
+                    </ul>
+                </div>
+
+                <!-- Menu Categories -->
+                <div>
+                    <h4 class="font-serif text-white font-semibold text-lg mb-4">Menu Highlights</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Coffee &amp; Traditional Tea</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Morning Breakfast</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Lunch &amp; Dinner Platters</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Fresh Layered Juices</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Cakes &amp; Desserts</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Chef's Special Meals</a></li>
+                    </ul>
+                </div>
+
+                <!-- Opening Hours & Contact -->
+                <div>
+                    <h4 class="font-serif text-white font-semibold text-lg mb-4">Opening Hours</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex justify-between">
+                            <span>Monday – Friday</span>
+                            <span class="text-gold-400 font-medium">6:30 AM – 10:30 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Saturday – Sunday</span>
+                            <span class="text-gold-400 font-medium">7:00 AM – 11:00 PM</span>
+                        </li>
+                        <li class="pt-3 border-t border-white/10 text-xs text-cream-200/60">
+                            <i class="fa-solid fa-location-dot text-gold-400 mr-1.5"></i> Welkite, Ethiopia
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+                <p>&copy; 2026 Adebabay Café and Restaurant. Designed &amp; Developed by <span class="text-gold-400 font-medium">Mesfin G/medhin G/tsadik</span>.</p>
+                <p>Welkite, Ethiopia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick WhatsApp Action Button (Mobile & Desktop Friendly) -->
+    <a href="https://wa.me/251911234567" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center text-2xl transition-transform duration-300 hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-espresso-950/95 backdrop-blur-md flex items-center justify-center p-4">
+        <button id="close-lightbox" aria-label="Close Image Preview" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-gold-600 text-white hover:text-espresso-950 flex items-center justify-center text-xl transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center">
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl border border-white/15 object-contain">
+            <p id="lightbox-caption" class="font-serif text-lg text-cream-100 mt-4"></p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: MENU DATA, FILTERING, RESERVATIONS, LIGHTBOX & SCROLL FX
+         Author: Mesfin G/medhin G/tsadik
+    ====================================================================== -->
+    <script>
+        /**
+         * 1. MENU DATA ARRAY
+         * Update any 'price', 'name', 'description', or 'image' below to adjust the live menu.
+         */
+        const menuItems = [
+            // --- Coffee and Tea ---
+            {
+                id: 1,
+                category: "Coffee and Tea",
+                name: "Traditional Ethiopian Jebena Buna",
+                description: "Freshly roasted and ground single-origin Ethiopian highland coffee brewed in a clay jebena, served aromatic and rich.",
+                price: "85 ETB",
+                badge: "House Signature",
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                category: "Coffee and Tea",
+                name: "Adebabay Gold Macchiato",
+                description: "Velvety double-shot espresso layered with silky steamed milk and delicate micro-foam.",
+                price: "110 ETB",
+                badge: "Best Seller",
+                image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                category: "Coffee and Tea",
+                name: "Spiced Ethiopian Tea (Keshir)",
+                description: "Soothing infusion of black tea leaves simmered with fresh ginger, cinnamon sticks, cloves, and cardamom.",
+                price: "75 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // --- Breakfast ---
+            {
+                id: 4,
+                category: "Breakfast",
+                name: "Special Chechebsa with Honey",
+                description: "Warm, flaky flatbread tossed in spiced niter kibbeh and berbere, drizzled with pure Ethiopian white honey.",
+                price: "240 ETB",
+                badge: "Morning Favorite",
+                image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                category: "Breakfast",
+                name: "Adebabay Special Ful",
+                description: "Slow-simmered fava beans seasoned with cumin, topped with diced tomatoes, onions, jalapeño, boiled egg, and fresh bread.",
+                price: "220 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                category: "Breakfast",
+                name: "Farmhouse Omelette & Toast",
+                description: "Three-egg fluffy omelette folded with bell peppers, onions, fresh herbs, and cheddar, served with golden toasted bread.",
+                price: "250 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // --- Lunch and Dinner ---
+            {
+                id: 7,
+                category: "Lunch and Dinner",
+                name: "Sizzling Derek Tibs",
+                description: "Tender cubes of prime beef pan-seared over high flame with rosemary, garlic, onions, and green chili, served with injera.",
+                price: "520 ETB",
+                badge: "Chef's Pick",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                category: "Lunch and Dinner",
+                name: "Grilled Nile Perch Fillet",
+                description: "Herb-marinated fresh fish fillet grilled to golden perfection, accompanied by roasted vegetables, rice, and lemon butter sauce.",
+                price: "490 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 9,
+                category: "Lunch and Dinner",
+                name: "Beyeaynetu Fasting Platter",
+                description: "Colorful assortment of misir wot, kik alicha, gomen, beetroot salad, and shiro served atop fresh spongy injera.",
+                price: "360 ETB",
+                badge: "100% Plant-Based",
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // --- Fresh Juice ---
+            {
+                id: 10,
+                category: "Fresh Juice",
+                name: "Three-Layer Tropical Spris",
+                description: "Thick, vibrant layers of freshly blended ripe mango, creamy avocado, and sweet papaya served with a wedge of lime.",
+                price: "160 ETB",
+                badge: "Most Popular",
+                image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 11,
+                category: "Fresh Juice",
+                name: "Freshly Squeezed Valencia Orange",
+                description: "100% pure, chilled orchard oranges pressed to order with zero added sugar or preservatives.",
+                price: "145 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // --- Cakes and Desserts ---
+            {
+                id: 12,
+                category: "Cakes and Desserts",
+                name: "Dark Espresso Tiramisu",
+                description: "Layers of espresso-soaked ladyfingers and whipped mascarpone cream dusted with rich cocoa powder.",
+                price: "210 ETB",
+                badge: "Café Favorite",
+                image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 13,
+                category: "Cakes and Desserts",
+                name: "Velvet Chocolate Truffle Cake",
+                description: "Moist dark cocoa sponge layered with silky chocolate ganache and topped with fresh seasonal berries.",
+                price: "195 ETB",
+                badge: null,
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // --- Special Meals ---
+            {
+                id: 14,
+                category: "Special Meals",
+                name: "Adebabay Royal Family Feast",
+                description: "Generous sharing platter featuring Special Kitfo, Bozena Shiro, Doro Wot, Ayib cottage cheese, and warm injera for 3–4 guests.",
+                price: "1,350 ETB",
+                badge: "For Sharing",
+                image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 15,
+                category: "Special Meals",
+                name: "Chef's Herb-Crusted Lamb Chops",
+                description: "Succulent tender lamb chops grilled to order, served with garlic mashed potatoes, sautéed greens, and rich rosemary jus.",
+                price: "680 ETB",
+                badge: "Weekend Special",
+                image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        /**
+         * 2. RENDER MENU ITEMS FUNCTION
+         */
+        const menuGrid = document.getElementById('menu-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderMenu(category = 'all') {
+            menuGrid.innerHTML = '';
+
+            const filteredItems = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            filteredItems.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'menu-item-card bg-cream-50 rounded-3xl overflow-hidden border border-cream-300/80 shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col justify-between group';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-espresso-800">
+                            <img src="${item.image}" 
+                                 alt="${item.name}" 
+                                 loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x400/2C1A12/FAF6F0?text=${encodeURIComponent(item.name)}'">
+                            
+                            <!-- Category Pill -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-espresso-950/80 backdrop-blur-md text-cream-100 text-[11px] font-medium tracking-wide">
+                                ${item.category}
+                            </span>
+
+                            ${item.badge ? `
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-gold-600 text-espresso-950 text-[11px] font-bold tracking-wide shadow">
+                                ${item.badge}
+                            </span>` : ''}
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-3 mb-2.5">
+                                <h3 class="font-serif text-xl font-bold text-espresso-900 group-hover:text-gold-700 transition-colors leading-snug">
+                                    ${item.name}
+                                </h3>
+                                <span class="shrink-0 font-sans font-bold text-base text-gold-700 bg-gold-500/15 px-3 py-1 rounded-full border border-gold-500/30">
+                                    ${item.price}
+                                </span>
+                            </div>
+                            <p class="text-espresso-600 text-sm leading-relaxed">
+                                ${item.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cream-200/80 mt-2">
+                        <span class="text-xs text-espresso-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire-burner text-gold-600"></i> Freshly Prepared
+                        </span>
+                        <a href="#reserve" class="text-xs font-semibold text-espresso-900 hover:text-gold-700 flex items-center gap-1 transition-colors">
+                            <span>Order / Reserve</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </a>
+                    </div>
+                `;
+
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Category Filter Click Handlers
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all button styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-espresso-800', 'text-white', 'shadow-md');
+                    b.classList.add('bg-cream-100', 'text-espresso-800', 'border', 'border-cream-300');
+                });
+
+                // Activate clicked button
+                btn.classList.remove('bg-cream-100', 'text-espresso-800', 'border', 'border-cream-300');
+                btn.classList.add('bg-espresso-800', 'text-white', 'shadow-md');
+
+                const selectedCategory = btn.getAttribute('data-category');
+                renderMenu(selectedCategory);
+            });
+        });
+
+        /**
+         * 3. MOBILE HAMBURGER MENU TOGGLE
+         */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile drawer when any link is tapped
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        /**
+         * 4. ONLINE TABLE RESERVATION FORM HANDLING
+         */
+        const reservationForm = document.getElementById('reservation-form');
+        const confirmationBox = document.getElementById('reservation-confirmation');
+        const confirmationDetails = document.getElementById('confirmation-details');
+        const resDateInput = document.getElementById('res-date');
+
+        // Set default reservation date to today
+        const today = new Date().toISOString().split('T')[0];
+        resDateInput.value = today;
+        resDateInput.min = today;
+
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('res-name').value.trim();
+            const phone = document.getElementById('res-phone').value.trim();
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+
+            confirmationDetails.innerHTML = `
+                Thank you, <strong>${name}</strong>! Your table request for <strong>${guests}</strong> on <strong>${date}</strong> at <strong>${time}</strong> has been logged. Our Welkite host team will confirm shortly via <strong>${phone}</strong>.
+            `;
+
+            confirmationBox.classList.remove('hidden');
+            reservationForm.reset();
+            resDateInput.value = today;
+        });
+
+        /**
+         * 5. GALLERY LIGHTBOX MODAL
+         */
+        const galleryCards = document.querySelectorAll('.gallery-card');
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeLightboxBtn = document.getElementById('close-lightbox');
+
+        galleryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const imgSrc = card.getAttribute('data-src');
+                const caption = card.getAttribute('data-caption');
+                lightboxImg.src = imgSrc;
+                lightboxCaption.textContent = caption;
+                lightboxModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        /**
+         * 6. SCROLL REVEAL ANIMATIONS
+         */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Initial render of all menu items on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+        });
+    </script>
+</body>
+</html>
